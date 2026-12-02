@@ -12,13 +12,13 @@ public record Dimensions(BigDecimal length, BigDecimal width, BigDecimal height,
 
     public Dimensions {
         if (length == null || length.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Length must be greater than zero.");
+            throw new IllegalArgumentException("Length must be greater than zero or non-null.");
         }
         if (width == null || width.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Width must be greater than zero.");
+            throw new IllegalArgumentException("Width must be greater than zero or non-null.");
         }
         if (height == null || height.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Height must be greater than zero.");
+            throw new IllegalArgumentException("Height must be greater than zero or non-null.");
         }
         if (unit == null) {
             throw new IllegalArgumentException("Unit cannot be null or empty.");
